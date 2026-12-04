@@ -1,0 +1,341 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+import ArchitectureBlueprint from '../components/ArchitectureBlueprint.astro';
+import {
+  profile,
+  heroMetrics,
+  coreDomains,
+  caseStudies,
+  experienceTimeline,
+  credentials,
+} from '../data/portfolio';
+---
+
+<Layout>
+  <Navbar />
+  <CommandPalette />
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6">
+    <!-- HERO SECTION -->
+    <section class="py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-sky-500/30 bg-sky-500/10 font-mono text-xs text-sky-700 dark:text-sky-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Open to Solutions Architect & Engineering Manager Roles</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
+          {profile.name}
+          <span class="block text-xl sm:text-2xl font-medium text-sky-600 dark:text-sky-400 mt-3">
+            {profile.primaryTitle}
+          </span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+          {profile.summary}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href="#work"
+            class="px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-medium text-sm transition shadow-sm"
+          >
+            Explore Case Studies
+          </a>
+          <a
+            href="#contact"
+            class="px-5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-sky-500/60 bg-white dark:bg-slate-900 text-sm font-medium transition"
+          >
+            Get in Touch
+          </a>
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noreferrer"
+            class="px-4 py-2.5 rounded-lg font-mono text-xs text-slate-600 dark:text-slate-400 hover:text-sky-500 transition"
+          >
+            GitHub ↗
+          </a>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            class="px-4 py-2.5 rounded-lg font-mono text-xs text-slate-600 dark:text-slate-400 hover:text-sky-500 transition"
+          >
+            LinkedIn ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- TERMINAL IDENTITY CARD (Inspired by aniketj.dev) -->
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl border border-slate-300 dark:border-slate-800 bg-slate-900 text-slate-100 shadow-xl overflow-hidden font-mono text-xs sm:text-sm">
+          <div class="flex items-center justify-between px-4 py-3 bg-slate-950 border-b border-slate-800">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+            </div>
+            <span class="text-xs text-slate-400">~/ankitbhatt.dev</span>
+            <span class="text-[10px] text-slate-500">zsh</span>
+          </div>
+          <div class="p-5 sm:p-6 space-y-2.5 leading-relaxed">
+            <div><span class="text-sky-400">❯</span> <span class="text-slate-400">name</span> → <span class="text-white font-semibold">{profile.name}</span></div>
+            <div><span class="text-sky-400">❯</span> <span class="text-slate-400">target</span> → <span class="text-emerald-400">Solutions Architect / Eng. Manager</span></div>
+            <div><span class="text-sky-400">❯</span> <span class="text-slate-400">experience</span> → <span class="text-white">{profile.experienceYears}</span></div>
+            <div><span class="text-sky-400">❯</span> <span class="text-slate-400">leadership</span> → <span class="text-white">7-Member Engineering Pod</span></div>
+            <div><span class="text-sky-400">❯</span> <span class="text-slate-400">peak_scale</span> → <span class="text-amber-300">1M+ req/hr @ &lt;350ms SLA</span></div>
+            <div><span class="text-sky-400">❯</span> <span class="text-slate-400">core_stack</span> → <span class="text-slate-200">Node, GraphQL, Redis, AWS, Go, Python</span></div>
+            <div><span class="text-sky-400">❯</span> <span class="text-slate-400">location</span> → <span class="text-slate-200">{profile.location}</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT METRICS BAR -->
+    <section class="pb-16">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {heroMetrics.map((m) => (
+          <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60">
+            <div class="text-2xl sm:text-3xl font-bold font-mono text-sky-600 dark:text-sky-400">
+              {m.value}
+            </div>
+            <div class="text-sm font-semibold mt-1">{m.label}</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">{m.detail}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- INTERACTIVE ARCHITECTURE TOPOLOGY -->
+    <ArchitectureBlueprint />
+
+    <!-- CORE EXPERTISE (01 - 06) -->
+    <section id="expertise" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+      <p class="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 mb-2">
+        // core.expertise
+      </p>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-8">
+        Architecture, Cloud & Leadership Domains
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {coreDomains.map((domain) => (
+          <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 hover:border-sky-500/50 transition flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs font-semibold text-sky-600 dark:text-sky-400">
+                {domain.number}
+              </span>
+              <h3 class="text-lg font-bold mt-1.5 mb-2">{domain.title}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                {domain.description}
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-2">
+              {domain.tags.map((tag) => (
+                <span class="px-2.5 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- FEATURED ARCHITECTURE CASE STUDIES -->
+    <section id="work" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+      <p class="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 mb-2">
+        // featured.case_studies
+      </p>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-8">
+        Selected Systems & Architecture Deep-Dives
+      </h2>
+
+      <div class="space-y-8">
+        {caseStudies.map((study) => (
+          <article
+            id={study.id}
+            class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/70 p-6 sm:p-8 shadow-sm"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full font-mono text-xs bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                {study.badge}
+              </span>
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
+                {study.role}
+              </span>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-bold">{study.title}</h3>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-1.5 mb-5">
+              {study.subtitle}
+            </p>
+
+            <!-- Metrics Pills -->
+            <div class="flex flex-wrap gap-2 mb-6">
+              {study.metrics.map((metric) => (
+                <span class="px-3 py-1 rounded-lg font-mono text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                  ✓ {metric}
+                </span>
+              ))}
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 border-t border-slate-200/80 dark:border-slate-800/80">
+              <div class="lg:col-span-4 space-y-4">
+                <div>
+                  <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                    Business & Scale Context
+                  </h4>
+                  <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    {study.problem}
+                  </p>
+                </div>
+                <div>
+                  <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                    Measured Impact
+                  </h4>
+                  <p class="text-sm font-medium text-slate-900 dark:text-slate-100 leading-relaxed">
+                    {study.outcome}
+                  </p>
+                </div>
+              </div>
+
+              <div class="lg:col-span-8">
+                <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+                  Architectural Execution
+                </h4>
+                <ul class="space-y-2.5">
+                  {study.architecture.map((point) => (
+                    <li class="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                      <span class="font-mono text-sky-500 mt-0.5">→</span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="flex flex-wrap gap-1.5 mt-5 pt-4 border-t border-slate-200/60 dark:border-slate-800/60">
+                  {study.stack.map((tech) => (
+                    <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & CREDENTIALS -->
+    <section id="experience" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+      <p class="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 mb-2">
+        // career.timeline
+      </p>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-8">
+        Experience & Credentials
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-8 space-y-6">
+          {experienceTimeline.map((item) => (
+            <div class="relative pl-6 border-l-2 border-slate-300 dark:border-slate-700 space-y-2">
+              <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-sky-500"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-lg font-bold">
+                  {item.role} <span class="text-sky-600 dark:text-sky-400">@ {item.company}</span>
+                </h3>
+                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
+                  {item.period}
+                </span>
+              </div>
+              <div class="text-xs font-mono text-slate-500 dark:text-slate-400">{item.location}</div>
+              <ul class="space-y-1.5 pt-1">
+                {item.highlights.map((h) => (
+                  <li class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed flex items-start gap-2">
+                    <span class="text-sky-500 font-mono">•</span>
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <aside class="lg:col-span-4 space-y-5">
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-3">
+              Certifications
+            </h3>
+            <ul class="space-y-2 text-sm">
+              {credentials.certifications.map((c) => (
+                <li class="font-medium">{c}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-3">
+              Recognition & Awards
+            </h3>
+            <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+              {credentials.awards.map((a) => (
+                <li>{a}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-3">
+              Education
+            </h3>
+            <div class="text-sm font-semibold">{credentials.education.degree}</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">
+              {credentials.education.institution}
+            </div>
+            <div class="font-mono text-xs text-slate-500 mt-1">{credentials.education.period}</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CONTACT FOOTER -->
+    <section id="contact" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="rounded-2xl border border-sky-500/30 bg-gradient-to-br from-sky-500/10 via-transparent to-indigo-500/10 p-8 sm:p-10 text-center max-w-3xl mx-auto">
+        <p class="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400 mb-2">
+          // initiate.handshake
+        </p>
+        <h2 class="text-2xl sm:text-3xl font-bold mb-3">
+          Let’s Architect & Scale Together
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-6">
+          Exploring Solutions Architect, Technical Lead, or Engineering Manager opportunities? Reach out directly via email or LinkedIn.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a
+            href={`mailto:${profile.email}`}
+            class="px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-medium text-sm transition"
+          >
+            {profile.email}
+          </a>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            class="px-5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-medium hover:border-sky-500 transition"
+          >
+            Connect on LinkedIn ↗
+          </a>
+        </div>
+      </div>
+
+      <footer class="mt-12 pt-6 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-slate-500">
+        <span>© {new Date().getFullYear()} {profile.name}. All rights reserved.</span>
+        <span>Built with Astro + Tailwind • Deployed on GitHub Pages</span>
+      </footer>
+    </section>
+  </main>
+</Layout>

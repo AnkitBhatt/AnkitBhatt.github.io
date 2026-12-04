@@ -1,0 +1,102 @@
+---
+import { profile } from '../data/portfolio';
+---
+
+<div id="cmd-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-24 px-4 bg-slate-950/70 backdrop-blur-sm">
+  <div class="w-full max-w-lg rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden">
+    <div class="flex items-center px-4 border-b border-slate-200 dark:border-slate-800">
+      <span class="font-mono text-xs text-sky-500 mr-2">&gt;</span>
+      <input
+        id="cmd-input"
+        type="text"
+        placeholder="Type a section or action (e.g., loyalty, vimpack, resume, github)..."
+        class="w-full py-3.5 bg-transparent text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none"
+      />
+      <button id="cmd-close" class="text-xs font-mono text-slate-400 hover:text-slate-200">ESC</button>
+    </div>
+    <ul id="cmd-list" class="max-h-72 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/70 text-sm">
+      <li>
+        <a href="#architecture" class="cmd-item flex items-center justify-between px-4 py-3 hover:bg-sky-500/10">
+          <span>Interactive System Architecture Map</span>
+          <span class="font-mono text-xs text-slate-400">#architecture</span>
+        </a>
+      </li>
+      <li>
+        <a href="#loyalty-platform" class="cmd-item flex items-center justify-between px-4 py-3 hover:bg-sky-500/10">
+          <span>Case Study: 1M+ Req/Hr Loyalty Engine (v1 → v3)</span>
+          <span class="font-mono text-xs text-slate-400">#loyalty-platform</span>
+        </a>
+      </li>
+      <li>
+        <a href="#vimpack-inventory" class="cmd-item flex items-center justify-between px-4 py-3 hover:bg-sky-500/10">
+          <span>Case Study: VimPack Single-Binary Go Inventory</span>
+          <span class="font-mono text-xs text-slate-400">#vimpack-inventory</span>
+        </a>
+      </li>
+      <li>
+        <a href="#experience" class="cmd-item flex items-center justify-between px-4 py-3 hover:bg-sky-500/10">
+          <span>Career Timeline (Systems Plus, Globant, TCS)</span>
+          <span class="font-mono text-xs text-slate-400">#experience</span>
+        </a>
+      </li>
+      <li>
+        <a href={profile.github} target="_blank" rel="noreferrer" class="cmd-item flex items-center justify-between px-4 py-3 hover:bg-sky-500/10">
+          <span>Open GitHub Profile</span>
+          <span class="font-mono text-xs text-sky-400">external ↗</span>
+        </a>
+      </li>
+      <li>
+        <a href={profile.linkedin} target="_blank" rel="noreferrer" class="cmd-item flex items-center justify-between px-4 py-3 hover:bg-sky-500/10">
+          <span>Open LinkedIn Profile</span>
+          <span class="font-mono text-xs text-sky-400">external ↗</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<script is:inline>
+  const modal = document.getElementById('cmd-modal');
+  const input = document.getElementById('cmd-input');
+  const trigger = document.getElementById('cmd-trigger');
+  const closeBtn = document.getElementById('cmd-close');
+  const items = document.querySelectorAll('.cmd-item');
+
+  function openModal() {
+    modal?.classList.remove('hidden');
+    modal?.classList.add('flex');
+    input?.focus();
+  }
+
+  function closeModal() {
+    modal?.classList.add('hidden');
+    modal?.classList.remove('flex');
+    if (input) input.value = '';
+    items.forEach((el) => (el.parentElement.style.display = ''));
+  }
+
+  trigger?.addEventListener('click', openModal);
+  closeBtn?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      modal?.classList.contains('hidden') ? openModal() : closeModal();
+    } else if (e.key === 'Escape') {
+      closeModal();
+    }
+  });
+
+  input?.addEventListener('input', (e) => {
+    const q = e.target.value.toLowerCase();
+    items.forEach((el) => {
+      const text = el.textContent?.toLowerCase() || '';
+      el.parentElement.style.display = text.includes(q) ? '' : 'none';
+    });
+  });
+
+  items.forEach((el) => el.addEventListener('click', closeModal));
+</script>
